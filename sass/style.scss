@@ -31,12 +31,6 @@ code {
   background: light-dark(black, white);
 }
 
-@media (prefers-color-scheme: dark) {
-  img.invertable, a:link, .footnote-definition:target {
-    filter: invert(1)
-  }
-}
-
 nav, .taxonomies { text-align: center; }
 
 dl { margin: 0; }
