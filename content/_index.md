@@ -34,8 +34,8 @@ title = "$ whoami"
       </ul></dd>
     <dt>matrix</dt>
       <dd><ul>
-        <li><a rel="me" target="_blank" href="matrix:u/kphrx:matrix.fedibird.com">@kphrx:matrix.fedibird.com</a></li>
-        <li><a rel="me" target="_blank" href="https://matrix.to/#/@kphrx:matrix.fedibird.com">matrix.to</a></li>
+        <li><a rel="me" target="_blank" href="matrix:u/kphrx:mozilla.org">@kphrx:mozilla.org</a></li>
+        <li><a rel="me" target="_blank" href="https://matrix.to/#/@kphrx:mozilla.org">matrix.to</a></li>
       </ul></dd>
     <dt>nostr</dt>
       <dd><ul>
