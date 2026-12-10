@@ -1,31 +1,43 @@
-@mixin dark-appearance {
-  background: black;
-  color: white;
+:root {
+  color-scheme: light dark;
+}
 
-  filter: none;
-  img {
-    filter: none;
+html, body {
+  color: light-dark(black, white);
+  background: light-dark(white, black);
+}
 
-    &.invertable { filter: invert(1); }
-  }
-  code, a:link, .footnote-definition:target {
+html { height: 100%; }
+
+body {
+  font-family: monospace;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+  min-height: 100%;
+  overflow-wrap: break-word;
+}
+
+.post-meta { text-align: right; }
+
+h2, h3, h4, h5, h6 { margin-top: 3rem; }
+
+p { margin: 1rem 0; }
+
+li { margin: 0.4rem 0; }
+
+code {
+  color: light-dark(white, black);
+  background: light-dark(black, white);
+}
+
+@media (prefers-color-scheme: dark) {
+  img.invertable, a:link, .footnote-definition:target {
     filter: invert(1)
   }
 }
 
-body[data-theme="dark"] { @include dark-appearance; }
-
-html:has(body[data-theme="dark"]) {
-  background: black;
-}
-
-@media (prefers-color-scheme: dark) {
-  body[data-theme="auto"] { @include dark-appearance; }
-
-  html:has(body[data-theme="auto"]) {
-    background: black;
-  }
-}
+nav, .taxonomies { text-align: center; }
 
 dl { margin: 0; }
 
@@ -54,7 +66,7 @@ dd {
   }
 
   > code {
-    filter: unset;
+    color-scheme: light;
   }
 
   &:has(> span, > code) {

@@ -1,10 +1,139 @@
-{% extends "theme-base.html" %}
+{% if page -%}
+  {% set page_title = page.title -%}
+  {% set description = page.description | default(value=config.description) -%}
+  {% if page.permalink or config.base_url -%}
+    {% set url = page.permalink | default(value=config.base_url) -%}
+  {% endif -%}
+  {% set author = page.extra.author | default(value=config.extra.author) -%}
+  {% set image_path = page.extra.image | default(value=config.extra.logo) -%}
+{% elif section -%}
+  {% set page_title = section.title -%}
+  {% set description = section.description | default(value=config.description) -%}
+  {% if section.permalink or config.base_url -%}
+    {% set url = section.permalink | default(value=config.base_url) -%}
+  {% endif -%}
+  {% set author = section.extra.author | default(value=config.extra.author) -%}
+  {% set image_path = section.extra.image | default(value=config.extra.logo) -%}
+{% endif -%}
 
-{% block css %}
-<link rel="stylesheet" href="{{ get_url(path='style.css', trailing_slash=false) | safe }}"/>
-<link rel="stylesheet" href="{{ get_url(path='extend.css', trailing_slash=false) | safe }}"/>
-{% endblock css %}
+{% if config.title and page_title -%}
+{% set doc_title = page_title ~ " | " ~ config.title -%}
+{% elif config.title -%}
+{% set doc_title = config.title -%}
+{% endif -%}
 
-{% block footer %}
-<small>(c) 2015- kphrx</small>
-{% endblock footer %}
+{% if image_path -%}
+{% set image = get_url(path=image_path, trailing_slash=false) -%}
+{% endif -%}
+
+{% set generator = get_env(name="ZOLA_VERSION", default="zola") %}
+
+<!doctype html>
+<html lang="{{ lang }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+
+        {% if doc_title or page_title -%}
+        <title>{{ doc_title | default(value=page_title) }}</title>
+        {% endif -%}
+
+        {% block metatags -%}
+        <meta name="generator" content="{{ generator }}">
+        <meta property="og:type" content="website">
+        {% if page_title -%}
+        <meta name="title" content="{{ page_title }}">
+        <meta property="og:title" content="{{ page_title }}">
+        {% endif -%}
+        {% if description -%}
+        <meta name="description" content="{{ description }}">
+        <meta property="og:description" content="{{ description | truncate(length=150) }}">
+        {% endif -%}
+        {% if config.title -%}
+        <meta property="og:site_name" content="{{ config.title }}">
+        {% endif -%}
+        {% if image -%}
+        <meta property="og:image" content="{{ image }}">
+        {% endif -%}
+        {% if author -%}
+        <meta name="author" content="{{ author }}">
+        {% endif -%}
+        {% if config.extra.fediverse_creator -%}
+        <meta name="fediverse:creator" content="{{ config.extra.fediverse_creator }}">
+        {% endif -%}
+        <meta property="og:url" content="{{ url | safe }}">
+        <link rel="canonical" href="{{ url | safe }}">
+        {% if image -%}
+        <link rel="shortcut icon" type="image/x-icon" href="{{ get_url(path=config.extra.logo, trailing_slash=false) }}">
+        {% endif -%}
+        <script type="application/ld+json">
+        {
+            "@context":"https://schema.org",
+            "@type":"WebSite",
+            {% if title -%}
+            "name":"{{ title | safe }}",
+            "headline":"{{ title | safe }}",
+            {% endif -%}
+            {% if description -%}
+            "description":"{{ description | safe }}",
+            {% endif -%}
+            {% if image -%}
+            "image":"{{ image | safe }}",
+            {% endif -%}
+            {% if author -%}
+            "author":{
+                "@type":"Person",
+                "name":"{{ author | safe }}"
+            },
+            {% endif -%}
+            "url":"{{ url | safe }}"
+        }
+        </script>
+        {% endblock metatags -%}
+
+        {% block feed -%}
+        {% if config.generate_feed -%}
+        <link rel="alternate" type="application/atom+xml" title="RSS" href="{{ get_url(path="atom.xml", trailing_slash=false) }}">
+        {% endif -%}
+        {% endblock feed -%}
+
+        {% block css -%}
+        <link rel="stylesheet" href="{{ get_url(path='style.css', trailing_slash=false) | safe }}"/>
+        {%- endblock css %}
+    </head>
+    <body>
+        <div class="w">
+            <header>
+                {% if config.extra.header_nav -%}
+                <nav>
+                    {%- for nav_item in config.extra.header_nav -%}
+                    <a href="{{ nav_item.url | safe }}">{{ nav_item.name }}</a>
+                    {% endfor -%}
+                </nav>
+                {% endif -%}
+
+                {% block header -%}
+                {% if config.title or page_title -%}
+                <h1>{{ config.title | default(value=page_title) }}</h1>
+                {% endif -%}
+                {%- endblock header %}
+            </header>
+            <main class="page-content" aria-label="Content">
+                {%- block content -%}
+                {% endblock content -%}
+            </main>
+            <footer>
+                {%- block footer -%}
+                <small>(c) 2015- kphrx</small>
+                {% endblock footer -%}
+                {% if config.extra.footer_nav -%}
+                <nav>
+                    {%- for nav_item in config.extra.footer_nav -%}
+                    <a href="{{ nav_item.url | safe }}">{{ nav_item.name }}</a>
+                    {% endfor -%}
+                </nav>
+                {%- endif %}
+            </footer>
+        </div>
+    </body>
+</html>
