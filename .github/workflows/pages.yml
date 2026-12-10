@@ -25,8 +25,6 @@ jobs:
       - name: Setup Zola
         run: |
           echo "ZOLA_VERSION=$(zola --version)" >> "$GITHUB_ENV"
-          chmod +x setup-themes.sh
-          ./setup-themes.sh
 
       - name: Build Zola
         run: zola build --base-url ${{ steps.pages.outputs.base_url }}

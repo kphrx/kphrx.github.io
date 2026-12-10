@@ -1,35 +1,25 @@
-{% if page.title or section.title -%}
-{% set page_title = page.title | default(value=section.title) -%}
+{% if page -%}
+  {% set page_title = page.title -%}
+  {% set description = page.description | default(value=config.description) -%}
+  {% if page.permalink or config.base_url -%}
+    {% set url = page.permalink | default(value=config.base_url) -%}
+  {% endif -%}
+  {% set author = page.extra.author | default(value=config.extra.author) -%}
+  {% set image_path = page.extra.image | default(value=config.extra.logo) -%}
+{% elif section -%}
+  {% set page_title = section.title -%}
+  {% set description = section.description | default(value=config.description) -%}
+  {% if section.permalink or config.base_url -%}
+    {% set url = section.permalink | default(value=config.base_url) -%}
+  {% endif -%}
+  {% set author = section.extra.author | default(value=config.extra.author) -%}
+  {% set image_path = section.extra.image | default(value=config.extra.logo) -%}
 {% endif -%}
 
 {% if config.title and page_title -%}
 {% set doc_title = page_title ~ " | " ~ config.title -%}
 {% elif config.title -%}
 {% set doc_title = config.title -%}
-{% endif -%}
-
-{% if page.description or section.description -%}
-{% set description = page.description | default(value=section.description) -%}
-{% elif config.base_url -%}
-{% set description = config.description -%}
-{% endif -%}
-
-{% if page.permalink or section.permalink -%}
-{% set url = page.permalink | default(value=section.permalink) -%}
-{% elif config.base_url -%}
-{% set url = config.base_url -%}
-{% endif -%}
-
-{% if page.extra.author or section.extra.author -%}
-{% set author = page.extra.author | default(value=section.extra.author) -%}
-{% elif config.extra.author -%}
-{% set author = config.extra.author -%}
-{% endif -%}
-
-{% if page.extra.image or section.extra.image -%}
-{% set image_path = page.extra.image | default(value=section.extra.image) -%}
-{% elif config.extra.logo -%}
-{% set image_path = config.extra.logo -%}
 {% endif -%}
 
 {% if image_path -%}

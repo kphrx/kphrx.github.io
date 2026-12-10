@@ -1,5 +1,9 @@
-{% extends "no-style-please/templates/index.html" %}
+{% extends "base.html" %}
 
 {% block header %}
 {% if title %}<h1>{{ title }}</h1>{% endif %}
 {% endblock header %}
+
+{% block content %}
+{{ section.content | safe }}
+{% endblock content %}
